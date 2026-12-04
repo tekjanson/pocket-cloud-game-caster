@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Game Caster" />
+  <meta name="theme-color" content="#050811" />
+  <title>Game Caster · Pocket Cloud</title>
+  <link rel="stylesheet" href="./shared-ui/tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="/">← Pocket Cloud</a>
+      <div class="brand">
+        <div class="badge">GC</div>
+        <div>
+          <h1 class="pc-brand-h1">Game Caster</h1>
+          <div class="xs" id="subStatus">Scanning network game hosts, displays &amp; controllers...</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="pill" id="pillHosts">Hosts: —</span>
+      <span class="pill" id="pillCtrl">Controller: —</span>
+      <button class="btn btn-sm" id="btnRefresh" type="button">↻ Rescan Network</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card pcu-u-5cd628" id="activeSessionCard"></section>
+
+    <section class="deck">
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">📺 1. Where Should the Game Pop Up?</div>
+          <span class="xs" id="selectedDisplayHint">Select a screen</span>
+        </div>
+        <div class="target-grid" id="displayGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">🎮 2. Controller Routing</div>
+          <button class="btn btn-sm" id="btnAutoFollow" type="button">Auto-Follow: —</button>
+        </div>
+        <div id="controllerPanel" class="xs">Loading controllers...</div>
+      </div>
+    </section>
+
+    <section class="card pcu-u-6b99de" id="recentCard">
+      <div class="card-hd pcu-u-fdf33f">
+        <div class="card-title">⚡ Recently Played</div>
+        <span class="xs">1-tap cast to your selected screen</span>
+      </div>
+      <div class="recent-strip" id="recentStrip"></div>
+    </section>
+
+    <section class="card" id="computeCard">
+      <div class="card-hd pcu-u-fdf33f">
+        <div class="card-title">🖥️ Compute Hosts &amp; Android Cluster Vault</div>
+        <span class="xs" id="androidVaultSummary">Probing compute tiers &amp; phone vaults...</span>
+      </div>
+      <div class="target-grid" id="computeGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div class="card-title">🕹️ Network Game Library</div>
+        <div class="row">
+          <button class="btn btn-sm btn-teal" id="btnAutoHost" type="button">Auto (Best Host): ON</button>
+          <div class="xs" id="libMeta">—</div>
+        </div>
+      </div>
+
+      <div class="chips pcu-u-fdf33f" id="hostChips"></div>
+      <div class="chips" id="systemChips"></div>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search across all systems &amp; hosts (e.g. crash, mario, zelda)..." class="pcu-u-6c0d09" aria-label="Search across all systems &amp; hosts (e.g. crash, mario, zelda)..." />
+        <select id="sortSelect" aria-label="sort Select">
+          <option value="saved">Saved &amp; Art First</option>
+          <option value="az">A – Z</option>
+        </select>
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <div class="xs">Discovering games across the cluster...</div>
+      </div>
+
+      <div class="between pcu-u-56f435" id="pagerBar"></div>
+    </section>
+  </main>
+
+  <div id="toastWrap"></div>
+
+  <script src="./shared-ui/dom.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

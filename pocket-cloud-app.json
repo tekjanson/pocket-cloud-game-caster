@@ -1,0 +1,29 @@
+{
+  "name": "game-caster",
+  "displayName": "Game Caster",
+  "version": "1.0.13",
+  "description": "Dynamic Cluster Game Library, Sunshine/Moonlight Stream & Stadia Controller Caster",
+  "port": 3400,
+  "basePath": "/game-caster",
+  "routePrefix": "/game-caster",
+  "hostname": "game-caster.local",
+  "healthPath": "/game-caster/api/health",
+  "entry": "server.js",
+  "sharedLibs": [
+    "event-bus",
+    "app-kit",
+    "ui-kit"
+  ],
+  "defaultRole": "web",
+  "icon": "GC",
+  "color": "#6366f1",
+  "defaultEnv": {
+    "PORT": "3400",
+    "BASE_PATH": "/game-caster",
+    "NODE_ENV": "production",
+    "CLUSTER_AGENT_URL": "http://127.0.0.1:8080",
+    "MQTT_HOST": "127.0.0.1",
+    "MQTT_FALLBACK_HOST": "",
+    "MQTT_PORT": "1883"
+  }
+}

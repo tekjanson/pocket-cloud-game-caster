@@ -1,0 +1,16 @@
+{
+  "name": "game-caster",
+  "version": "1.0.13",
+  "private": false,
+  "description": "Dynamic Cluster Game Library, Stream & Controller Caster",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.test.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekjanson/pocket-cloud-game-caster.git"
+  }
+}
